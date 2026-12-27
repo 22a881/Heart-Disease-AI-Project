@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>نظام التنبؤ بأمراض القلب</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>نظام التنبؤ بأمراض القلب</h1>
+
+        <p class="description">
+            نظام ذكي يستخدم تقنيات تعلم الآلة لتحليل المؤشرات الطبية
+            وتقديم تنبؤ تجريبي حول أمراض القلب.
+        </p>
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>العمر (Age)</label>
+                    <input type="number" name="age"
+                           min="1" max="120" required>
+                </div>
+
+                <div class="field">
+                    <label>الجنس (Sex)</label>
+                    <select name="sex" required>
+                        <option value="1">ذكر</option>
+                        <option value="0">أنثى</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>نوع ألم الصدر (CP)</label>
+                    <select name="cp" required>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>ضغط الدم (Trestbps)</label>
+                    <input type="number" name="trestbps" required>
+                </div>
+
+                <div class="field">
+                    <label>الكوليسترول (Chol)</label>
+                    <input type="number" name="chol" required>
+                </div>
+
+                <div class="field">
+                    <label>سكر الدم الصائم (FBS)</label>
+                    <select name="fbs" required>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>نتيجة تخطيط القلب (Restecg)</label>
+                    <select name="restecg" required>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>أقصى معدل لضربات القلب (Thalach)</label>
+                    <input type="number" name="thalach" required>
+                </div>
+
+                <div class="field">
+                    <label>الذبحة الصدرية مع المجهود (Exang)</label>
+                    <select name="exang" required>
+                        <option value="0">لا</option>
+                        <option value="1">نعم</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Oldpeak</label>
+                    <input type="number" name="oldpeak"
+                           step="any" required>
+                </div>
+
+                <div class="field">
+                    <label>ميل مقطع ST (Slope)</label>
+                    <select name="slope" required>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>عدد الأوعية الرئيسية (CA)</label>
+                    <select name="ca" required>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>قيمة Thal</label>
+                    <select name="thal" required>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit">
+                تحليل البيانات
+            </button>
+
+        </form>
+
+        {% if result %}
+        <div class="result">
+
+            <h2>نتيجة التنبؤ</h2>
+
+            <p>{{ result }}</p>
+
+            <p>
+                احتمالية الفئة المصابة:
+                {{ "%.2f"|format(probability) }}%
+            </p>
+
+        </div>
+        {% endif %}
+
+        <p class="warning">
+            تنبيه: هذا النظام مشروع تعليمي يعتمد على الذكاء الاصطناعي،
+            ولا يُستخدم للتشخيص الطبي أو اتخاذ القرارات العلاجية.
+        </p>
+
+    </div>
+
+</body>
+</html>
